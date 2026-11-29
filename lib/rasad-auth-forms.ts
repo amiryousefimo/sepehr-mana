@@ -1,4 +1,4 @@
-export async function readAuthBody(request: Request, contentType: string) {
+export async function readAuthBody(request: Request, contentType: string, maxBytes = 4096) {
   if (request.headers.get("content-type")?.split(";")[0].trim().toLowerCase() !== contentType) {
     return {status: 415 as const};
   }
@@ -10,7 +10,7 @@ export async function readAuthBody(request: Request, contentType: string) {
   try {
     for (let part = await reader.read(); !part.done; part = await reader.read()) {
       bytes += part.value.byteLength;
-      if (bytes > 4096) {
+      if (bytes > maxBytes) {
         await reader.cancel().catch(() => undefined);
         return {status: 413 as const};
       }

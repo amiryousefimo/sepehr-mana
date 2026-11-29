@@ -1,8 +1,9 @@
 import {NextResponse} from "next/server";
-import {checkAdminPassword, rasadAdminName, setRasadAdminSession} from "@/lib/rasad-admin";
+import {rasadAdminName, setRasadAdminSession} from "@/lib/rasad-admin";
+import {validateRasadPassword} from "@/lib/rasad-account-store";
 import {readAuthBody} from "@/lib/rasad-auth-forms";
 import {recordLogin, type AuditReason, type AuditResult} from "@/lib/rasad-login-audit";
-import {checkViewer, configuredOrigin, noStore, setViewSession} from "@/lib/rasad-session";
+import {configuredOrigin, noStore, setViewSession} from "@/lib/rasad-session";
 
 export const runtime = "nodejs";
 
@@ -31,7 +32,7 @@ export async function POST(request: Request) {
   if (fields.get("action") === "logout") {
     const response = redirect();
     setViewSession(response, origin);
-    setRasadAdminSession(response, secure, false);
+    setRasadAdminSession(response, secure);
     response.cookies.set("admin_session", "", {path: "/", maxAge: 0, httpOnly: true, secure});
     return response;
   }
@@ -39,9 +40,9 @@ export async function POST(request: Request) {
   const password = fields.get("password") ?? "";
   const account = /^[a-z0-9][a-z0-9._-]{0,40}$/.test(username) ? username : null;
   const admin = username === rasadAdminName;
-  const outcome = admin ? checkAdminPassword(password) : checkViewer(username, password);
-  if (outcome === "unavailable") {
-    const ref = await audit("unavailable", "server_not_configured", account);
+  const {status: outcome, version} = await validateRasadPassword(username, password);
+  if (outcome === "unavailable" || outcome === "store_unavailable") {
+    const ref = await audit("unavailable", outcome === "store_unavailable" ? "account_store_unavailable" : "server_not_configured", account);
     return redirect("unavailable", ref);
   }
   if (outcome !== "accepted") {
@@ -49,13 +50,13 @@ export async function POST(request: Request) {
     return redirect("invalid", ref);
   }
   const response = redirect();
-  const issued = admin ? setRasadAdminSession(response, secure, true) : setViewSession(response, origin, username);
+  const issued = admin ? setRasadAdminSession(response, secure, version) : setViewSession(response, origin, username, version);
   if (!issued) {
     const ref = await audit("unavailable", "session_error", account);
     return redirect("unavailable", ref);
   }
   if (admin) setViewSession(response, origin);
-  else setRasadAdminSession(response, secure, false);
+  else setRasadAdminSession(response, secure);
   const ref = await audit("accepted", "credentials_verified", account);
   response.headers.set("X-Rasad-Event", ref);
   return response;

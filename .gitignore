@@ -14,6 +14,7 @@ data/collaboration.jsonl
 data/elderly-care-survey.jsonl
 data/didban/
 data/rasad-audit/
+data/rasad-accounts.json*
 didban/data/
 **/__pycache__/
 *.sqlite3*

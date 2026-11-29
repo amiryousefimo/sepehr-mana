@@ -12,10 +12,11 @@ const auditFilePattern = /^rasad-(\d{4}-\d{2}-\d{2})\.jsonl$/;
 const dateKey = (time: number) => new Date(time).toISOString().slice(0, 10);
 let lastPruned = "";
 
-export type AuditSource = "rasad" | "site-admin";
-export type AuditResult = "accepted" | "rejected" | "blocked" | "unavailable" | "report_open";
+export type AuditSource = "rasad" | "site-admin" | "rasad-accounts";
+export type AuditResult = "accepted" | "rejected" | "blocked" | "unavailable" | "report_open" | "password_changed";
 export type AuditReason = "credentials_verified" | "wrong_password" | "unknown_account" | "invalid_origin" |
-  "invalid_form" | "server_not_configured" | "session_error" | "report_loaded";
+  "invalid_form" | "server_not_configured" | "session_error" | "report_loaded" | "password_rotated" |
+  "admin_required" | "password_policy" | "password_confirmation" | "account_store_unavailable" | "rotation_rate_limited";
 
 export type AuditEvent = {
   id: string; time: string; source: AuditSource; result: AuditResult; reason: AuditReason;
