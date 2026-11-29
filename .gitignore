@@ -18,3 +18,4 @@ data/rasad-accounts.json*
 didban/data/
 **/__pycache__/
 *.sqlite3*
+data/visit-log/

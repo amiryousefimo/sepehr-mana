@@ -1,6 +1,6 @@
 import type {ReactNode} from "react";
 import Link from "next/link";
-import {LayoutDashboard, Mail, Users} from "lucide-react";
+import {Eye, LayoutDashboard, Mail, Users} from "lucide-react";
 import {SignOutButton} from "@/app/admin/sign-out-button";
 import {site} from "@/lib/site";
 import {BrandMark} from "@/components/brand-mark";
@@ -27,6 +27,10 @@ export default function AdminLayout({children}: {children: ReactNode}) {
           <Link href="/admin" className="admin__nav-link">
             <LayoutDashboard aria-hidden="true" />
             Dashboard
+          </Link>
+          <Link href="/admin/visits" className="admin__nav-link">
+            <Eye aria-hidden="true" />
+            بازدیدکنندگان و IP
           </Link>
           <Link href="/admin/submissions" className="admin__nav-link">
             <Mail aria-hidden="true" />
