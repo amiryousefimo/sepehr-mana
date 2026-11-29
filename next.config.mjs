@@ -18,6 +18,12 @@ const nextConfig = {
         {key: "Content-Security-Policy", value: "frame-src 'self'; frame-ancestors 'self'; object-src 'none'; base-uri 'self'; form-action 'self'"},
         {key: "Cache-Control", value: "private, no-store"}
       ]
+    }, {
+      source: "/dashboard_2/access-log",
+      headers: [
+        {key: "Content-Security-Policy", value: "frame-ancestors 'none'; object-src 'none'; base-uri 'self'; form-action 'self'"},
+        {key: "Cache-Control", value: "private, no-store"}
+      ]
     }];
   },
   images: {

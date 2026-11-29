@@ -86,7 +86,7 @@ async function file(name: string, type: string, extra = {}) {
 }
 
 export async function GET(request: Request, {params}: {params: {path?: string[]}}) {
-  const identity = rasadIdentity();
+  const identity = await rasadIdentity();
   if (!identity) return reply({error: "برای مشاهده گزارش وارد حساب سایت شوید."}, 401);
   const path = params.path?.join("/") || "index.html";
   const url = new URL(request.url);

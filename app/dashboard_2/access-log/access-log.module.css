@@ -4,13 +4,26 @@
 .head > * { margin: 0; }
 .head span { font-size: .83rem; color: #0a7368; }
 .head a, .panel a { color: #07695f; text-decoration: underline; text-underline-offset: 3px; }
-.panel { padding: clamp(14px, 3vw, 26px); background: #fff; border: 1px solid #d5e3ea; border-radius: 18px; }
+.jumpLinks { display: flex; flex-wrap: wrap; gap: 8px 22px; }
+.panel { padding: clamp(14px, 3vw, 26px); background: #fff; border: 1px solid #d5e3ea; border-radius: 18px; scroll-margin-block-start: 12px; }
+.panel + .panel { margin-block-start: 20px; }
+.sectionHead { margin-block-end: 16px; }
+.sectionHead h2, .accountForm h3 { font-size: 1.2rem; margin: 0; }
+.sectionHead p, .accountForm p { color: #3a5261; margin: 4px 0 0; }
+.accountsGrid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(16px, 3vw, 30px); align-items: start; }
+.table .accountName { background: transparent; }
+.accountForm { display: grid; padding: clamp(12px, 2vw, 20px); gap: 11px; border: 1px solid #d5e3ea; border-radius: 12px; background: #f8fafb; }
+.accountForm label { display: grid; gap: 4px; }
+.accountForm p { font-size: .87rem; }
+.accountForm button { justify-self: start; }
 .filters { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 14px; }
 .filters label { display: grid; flex: 1 1 180px; gap: 4px; }
-.filters input, .filters select { width: 100%; min-height: 40px; border: 1px solid #9bb2c0; border-radius: 8px; padding: 7px 9px; background: #fff; color: #17364b; font: inherit; }
+.filters input, .filters select, .accountForm input, .accountForm select { min-width: 0; width: 100%; min-height: 42px; border: 1px solid #9bb2c0; border-radius: 8px; padding: 7px 9px; background: #fff; color: #17364b; font: inherit; }
+.panel :is(a, button, input, select):focus-visible { outline: 2px solid #07695f; outline-offset: 2px; }
 .filters a { padding-block: 9px; }
 .info { color: #3a5261; }
 .notice { color: #7c3911; padding: 10px 14px; background: #fff6e9; border-radius: 8px; }
+.success { color: #075747; padding: 10px 14px; background: #eaf6ef; border-radius: 8px; }
 .scroll { overflow-x: auto; }
 .table { width: 100%; border-collapse: collapse; text-align: start; }
 .caption { padding: 8px 0; text-align: start; color: #426170; }
@@ -20,3 +33,4 @@
 .table time, .table bdi { white-space: nowrap; }
 .table strong[data-outcome="accepted"] { color: #086253; }
 .table strong[data-outcome="rejected"], .table strong[data-outcome="blocked"] { color: #a13428; }
+@media (max-width: 740px) { .accountsGrid { grid-template-columns: minmax(0, 1fr); } }
