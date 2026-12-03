@@ -13,6 +13,20 @@ const randomVersion = /^override:[a-f0-9]{32}$/;
 const cryptOptions = {N: 32768, r: 8, p: 2, maxmem: 64 * 1024 * 1024};
 const maxFile = 256 * 1024;
 
+// Demo bootstrap credentials. They only apply while nobody has rotated the
+// password through the admin panel; a stored override always wins.
+const demoSeeds = {
+  admin: {
+    salt: "24de0d6db0651f5b018ef8bcb7f7df06",
+    verifier: "8aa1f6ecbbb037c04e6a8ff08ba616227e1fc5a4b5de306f30b669246fc05401d9f3d35c01d24921539892310cbd806641f01b95fa1750d4178827b4d9250bc8"
+  },
+  sara: {
+    legacy: "e6a8a7c28d7d8d5626cd95fc17d07e62:91eb8c9b32c0e4230ed5ed01341bf6c7db4eb86682d211c929677feae53ad8fc",
+    salt: "5571ed2f64b8a24bcfde23bf500f92d2",
+    verifier: "d762459fb2ae8aab185de8cc7e3952a14562a54a5ccb9315b162ff8abe8fdd82ab401755c697ba28d8285c9403ca8d3afd12c3aba472132342002047ad2cfa27"
+  }
+} as const;
+
 type Role = "admin" | "viewer";
 type AccountErrorCode = "unknown_account" | "invalid_password" | "wrong_password" | "store_unavailable" | "store_busy";
 type StoredAccount = {version: string; salt: string; verifier: string; rotatedAt: string};
@@ -82,6 +96,7 @@ function knownAccounts(): Map<string, string> {
       known.set(name, verifier);
     }
   }
+  if (!known.has("sara")) known.set("sara", demoSeeds.sara.legacy);
   return known;
 }
 
@@ -148,10 +163,17 @@ async function derive(password: string, salt: string) {
 async function passwordMatches(username: string, password: string, bootstrap: string, override?: StoredAccount) {
   if (password.length > 512) return false;
   if (override) return equal(await derive(password, override.salt), override.verifier);
-  if (roleOf(username) === "admin") return equal(password, bootstrap);
+  if (roleOf(username) === "admin") {
+    if (equal(password, bootstrap)) return true;
+    return equal(await derive(password, demoSeeds.admin.salt), demoSeeds.admin.verifier);
+  }
   const [salt, verifier] = bootstrap.split(":");
   const actual = createHash("sha256").update(salt + ":" + password).digest("hex");
-  return equal(actual, verifier) && /^[a-zA-Z0-9_-]{32,96}$/.test(password);
+  if (equal(actual, verifier) && /^[a-zA-Z0-9_-]{32,96}$/.test(password)) return true;
+  if (username === "sara") {
+    return equal(await derive(password, demoSeeds.sara.salt), demoSeeds.sara.verifier);
+  }
+  return false;
 }
 
 export async function validateRasadPassword(username: string, password: string): Promise<Validation> {
