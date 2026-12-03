@@ -763,6 +763,8 @@ html&gt;body{padding:0}&lt;/style&gt;
     .sg-amount { text-align:end; overflow-wrap:anywhere }
     #sg-branches { margin:0; padding-inline-start:1.25rem }
     #sg-finance label { display:grid; gap:.3rem }
+    .sg-cost-inputs { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,10rem),1fr)); gap:.55rem }
+    .sg-cost-inputs input { width:100%; min-width:0 }
     #sg-finance ul { margin:0; padding-inline-start:1.25rem }
     #sg-finance li { padding-block:.15rem }
     #sg-finance a { color:var(--foreground); overflow-wrap:anywhere }
@@ -778,7 +780,8 @@ html&gt;body{padding:0}&lt;/style&gt;
     &lt;section aria-labelledby=&quot;sg-base-title&quot;&gt;
       &lt;h3 id=&quot;sg-base-title&quot;&gt;۱. بدون مداخله · ورودی تلفنی ۱۳۷&lt;/h3&gt;
       &lt;div id=&quot;sg-base&quot; class=&quot;sg-network&quot;&gt;&lt;/div&gt;
-      &lt;p&gt;&lt;strong&gt;۱۰٬۲۹۰ تومان&lt;/strong&gt; کار اداری برای یک تماس که هر دو مرحله را طی کند · برآورد&lt;/p&gt;
+      &lt;p&gt;&lt;strong id=&quot;sg-graph-total&quot;&gt;&lt;/strong&gt; · جمع سالانه با ظرفیت کارکنان و سربار&lt;/p&gt;
+      &lt;p class=&quot;text-small&quot;&gt;&lt;strong id=&quot;sg-unit-journey&quot;&gt;&lt;/strong&gt; · کار مستقیم یک تماس منجر به ارجاع؛ بدون تخصیص سربار&lt;/p&gt;
     &lt;/section&gt;
     &lt;section aria-labelledby=&quot;sg-after-title&quot;&gt;
       &lt;h3 id=&quot;sg-after-title&quot;&gt;۲. با مداخله · مسیر دیجیتال پیشنهادی&lt;/h3&gt;
@@ -799,11 +802,53 @@ html&gt;body{padding:0}&lt;/style&gt;
     &lt;/details&gt;
   &lt;/section&gt;
   &lt;section id=&quot;sg-finance&quot; aria-labelledby=&quot;sg-finance-title&quot;&gt;
-    &lt;h3 id=&quot;sg-finance-title&quot;&gt;مدل هزینه و منابع&lt;/h3&gt;
+    &lt;h3 id=&quot;sg-finance-title&quot;&gt;برآورد کار اداری ۱۳۷ در سال ۱۴۰۴&lt;/h3&gt;
+    &lt;p&gt;&lt;strong id=&quot;sg-annual&quot; aria-live=&quot;polite&quot;&gt;&lt;/strong&gt;&lt;/p&gt;
     &lt;ul&gt;
-      &lt;li&gt;&lt;strong&gt;۱٬۴۷۰ تومان در دقیقه&lt;/strong&gt; · نرخ گرد‌شدهٔ مدل بر پایهٔ حداقل مزد روزانهٔ ۱۴۰۴ (۳۴۶٬۳۶۶ تومان)، بن، مسکن، بیمهٔ کارفرما و ۴۴ ساعت کار هفتگی؛ نرخ واقعی کارکنان ۱۳۷ در دسترس نیست. [۲]&lt;/li&gt;
-      &lt;li&gt;&lt;strong&gt;۵ دقیقه برای هر تماس + ۲ دقیقه برای هر ارجاع&lt;/strong&gt; · فرض زمانی؛ سهم ارجاع پایه &lt;strong&gt;۷۵٪&lt;/strong&gt; فرض شده است.&lt;/li&gt;
-      &lt;li&gt;&lt;strong&gt;۸٫۸۲ میلیارد تومان&lt;/strong&gt; برای دریافت و ثبت همهٔ تماس‌ها + &lt;strong&gt;۲٫۶۵ میلیارد تومان&lt;/strong&gt; برای ارجاع ۹۰۰ هزار درخواست فرضی ≈ &lt;strong&gt;۱۱٫۴۷ میلیارد تومان در سال&lt;/strong&gt; در مدل پایه. با نرخ ارجاع ۵۰٪: ۱۰٫۵۸؛ با ۱۰۰٪: ۱۲٫۳۵ میلیارد تومان. ۱۱٫۴ میلیارد، تقریبِ قبلی همین برآورد بود.&lt;/li&gt;
+      &lt;li id=&quot;sg-intake-total&quot;&gt;&lt;/li&gt;
+      &lt;li id=&quot;sg-routing-total&quot;&gt;&lt;/li&gt;
+      &lt;li id=&quot;sg-workload&quot;&gt;&lt;/li&gt;
+      &lt;li id=&quot;sg-capacity-total&quot;&gt;&lt;/li&gt;
+      &lt;li id=&quot;sg-overhead-total&quot;&gt;&lt;/li&gt;
+      &lt;li id=&quot;sg-avg-total&quot;&gt;&lt;/li&gt;
+    &lt;/ul&gt;
+    &lt;div class=&quot;sg-cost-inputs&quot;&gt;
+      &lt;label class=&quot;form-label&quot;&gt;ثبت و بررسی اولیه · دقیقه برای هر تماس
+        &lt;input type=&quot;number&quot; class=&quot;form-control&quot; id=&quot;sg-intake-minutes&quot; min=&quot;0&quot; max=&quot;60&quot; step=&quot;0.5&quot; value=&quot;5&quot;&gt;
+      &lt;/label&gt;
+      &lt;label class=&quot;form-label&quot;&gt;تحویل به واحد پیگیر · دقیقه برای هر ارجاع
+        &lt;input type=&quot;number&quot; class=&quot;form-control&quot; id=&quot;sg-routing-minutes&quot; min=&quot;0&quot; max=&quot;60&quot; step=&quot;0.5&quot; value=&quot;2&quot;&gt;
+      &lt;/label&gt;
+      &lt;label class=&quot;form-label&quot;&gt;سهم تماس‌های منجر به ارجاع · درصد
+        &lt;input type=&quot;number&quot; class=&quot;form-control&quot; id=&quot;sg-routing-share&quot; min=&quot;0&quot; max=&quot;100&quot; step=&quot;1&quot; value=&quot;75&quot;&gt;
+      &lt;/label&gt;
+      &lt;label class=&quot;form-label&quot;&gt;سهم زمان فعال از ساعات پرداختی · درصد
+        &lt;input type=&quot;number&quot; class=&quot;form-control&quot; id=&quot;sg-utilization&quot; min=&quot;10&quot; max=&quot;100&quot; step=&quot;1&quot; value=&quot;75&quot;&gt;
+      &lt;/label&gt;
+    &lt;/div&gt;
+    &lt;p class=&quot;text-small text-muted&quot;&gt;زمان مراحل، نرخ ارجاع و بهره‌برداری از ساعات پرداختی فرض‌اند. فاصلهٔ زمان فعال تا زمان پرداختی، پوشش نوسان تماس‌ها، استراحت، آموزش و امور جانبی همان کارکنان را تقریب می‌زند؛ حقوق سرپرست جدا در آن محاسبه نشده است.&lt;/p&gt;
+    &lt;details&gt;
+      &lt;summary&gt;ریز سربار و زیرساخت · فرض قابل تغییر به قیمت ۱۴۰۴&lt;/summary&gt;
+      &lt;div id=&quot;sg-inputs-extra&quot; class=&quot;sg-cost-inputs&quot;&gt;
+        &lt;label class=&quot;form-label&quot;&gt;خط سازمانی، شبکه و مرکز تماس · میلیون تومان در ماه
+          &lt;input type=&quot;number&quot; class=&quot;form-control&quot; id=&quot;sg-telecom&quot; min=&quot;0&quot; max=&quot;100000&quot; step=&quot;1&quot; value=&quot;60&quot;&gt;
+        &lt;/label&gt;
+        &lt;label class=&quot;form-label&quot;&gt;نرم‌افزار، میزبانی، امنیت و پشتیبانی فنی · میلیون تومان در ماه
+          &lt;input type=&quot;number&quot; class=&quot;form-control&quot; id=&quot;sg-software&quot; min=&quot;0&quot; max=&quot;100000&quot; step=&quot;1&quot; value=&quot;100&quot;&gt;
+        &lt;/label&gt;
+        &lt;label class=&quot;form-label&quot;&gt;سهم سالانه‌شدهٔ تجهیزات اپراتورها · میلیون تومان در ماه
+          &lt;input type=&quot;number&quot; class=&quot;form-control&quot; id=&quot;sg-hardware&quot; min=&quot;0&quot; max=&quot;100000&quot; step=&quot;1&quot; value=&quot;40&quot;&gt;
+        &lt;/label&gt;
+        &lt;label class=&quot;form-label&quot;&gt;سهم فضا، برق و خدمات اداری · میلیون تومان در ماه
+          &lt;input type=&quot;number&quot; class=&quot;form-control&quot; id=&quot;sg-space&quot; min=&quot;0&quot; max=&quot;100000&quot; step=&quot;1&quot; value=&quot;50&quot;&gt;
+        &lt;/label&gt;
+      &lt;/div&gt;
+      &lt;p class=&quot;text-small text-muted&quot;&gt;این‌ها بودجهٔ فرضیِ تخصیص‌یافته به دریافت و ارجاع تلفنی‌اند، نه قیمت قرارداد یا فاکتور شهرداری. سرور در سرفصل نرم‌افزار حساب شده؛ تجهیزات فقط اقلام محل کار اپراتور را پوشش می‌دهند. فضا و تجهیزات می‌توانند هزینهٔ تخصیصی باشند و لزوماً پرداخت نقدی تازه نیستند.&lt;/p&gt;
+    &lt;/details&gt;
+    &lt;p class=&quot;text-small text-muted&quot;&gt;پذیرش متولی، کار مناطق پس از تحویل، اعزام، اجرای خدمت و وقت شهروند خارج از مدل‌اند. بودجه و فاکتور تفکیکی همین مسیر در ۱۴۰۴ در منابع عمومی بررسی‌شده پیدا نشد.&lt;/p&gt;
+    &lt;ul&gt;
+      &lt;li&gt;&lt;strong id=&quot;sg-minute-rate&quot;&gt;&lt;/strong&gt; · مزد پایهٔ ماه ۳۰روزه (۱۰٬۳۹۰٬۹۶۸ تومان)، بن (۲٬۲۰۰٬۰۰۰) و مسکن (۹۰۰٬۰۰۰) [۲]، به‌علاوهٔ ۲۳٪ برای سهم بیمهٔ کارفرمای مشمول (۲۰٪ تأمین اجتماعی و ۳٪ بیمهٔ بیکاری [۳])، تقسیم بر میانگین ۱۹۰٫۶۷ ساعت کار قراردادی در ماه [۴]. این نرخِ مبناست؛ حقوق واقعی ۱۳۷، عیدی، سنوات، شیفت و اضافه‌کار در آن نیست.&lt;/li&gt;
+      &lt;li id=&quot;sg-sensitivity&quot;&gt;&lt;/li&gt;
     &lt;/ul&gt;
     &lt;label class=&quot;form-label&quot; for=&quot;sg-shift&quot;&gt;
       &lt;span&gt;سهم فرضی تماس‌های سالانه که ثبت تلفنی‌شان واقعاً با ثبت دیجیتال جایگزین شود: &lt;output id=&quot;sg-share&quot; for=&quot;sg-shift&quot;&gt;۱۰۰٪&lt;/output&gt;&lt;/span&gt;
@@ -814,6 +859,9 @@ html&gt;body{padding:0}&lt;/style&gt;
     &lt;ul aria-label=&quot;منابع&quot;&gt;
       &lt;li&gt;[۱] &lt;a href=&quot;https://www.hamshahrionline.ir/news/1059930/&quot; target=&quot;_blank&quot; rel=&quot;noopener noreferrer&quot;&gt;همشهری آنلاین؛ اعلام معاون شهردار در جلسهٔ ۴۲۳ شورای تهران، ۲۰ مرداد ۱۴۰۵&lt;/a&gt; · تماس‌های سال ۱۴۰۴.&lt;/li&gt;
       &lt;li&gt;[۲] &lt;a href=&quot;https://shenasname.ir/wp-content/uploads/2025/03/بخشنامه_مزد_۱۴۰۴_و_دستورالعمل_های_تبعی_1.pdf&quot; target=&quot;_blank&quot; rel=&quot;noopener noreferrer&quot;&gt;متن بخشنامهٔ مزد ۱۴۰۴ وزارت کار، شمارهٔ ۲۳۱۷۱۱&lt;/a&gt; · نرخ دقیقه و زمان‌های مسیر، محاسبات تیم‌اند.&lt;/li&gt;
+      &lt;li&gt;[۳] قانون تأمین اجتماعی، مادهٔ ۲۸؛ قانون بیمهٔ بیکاری، مادهٔ ۵.&lt;/li&gt;
+      &lt;li&gt;[۴] قانون کار، مادهٔ ۵۱ (۴۴ ساعت کار در هفته)؛ تبدیل مدل: ۴۴ ساعت × ۵۲ هفته ÷ ۱۲ ماه.&lt;/li&gt;
+      &lt;li&gt;[۵] &lt;a href=&quot;https://nabz-iran.com/sites/default/files/2024-12/قانون-بودجه-شهرداری-تهران-۱۴۰۳.pdf&quot; target=&quot;_blank&quot; rel=&quot;noopener noreferrer&quot;&gt;بودجهٔ مصوب شهرداری تهران ۱۴۰۳؛ ردیف ۳۰۹۰۴۰۱۰۷۴-۲۱، اجرای عملیات سامانهٔ ۱۳۷ پلاس&lt;/a&gt; · فقط شاهد تاریخی وجود ردیف؛ رقم آن وارد برآورد ۱۴۰۴ نشده تا دوباره‌شماری نشود.&lt;/li&gt;
     &lt;/ul&gt;
   &lt;/section&gt;
 &lt;/main&gt;
@@ -822,19 +870,44 @@ html&gt;body{padding:0}&lt;/style&gt;
   &quot;use strict&quot;;
   const root = document.getElementById(&quot;shahragah-graph&quot;);
   const find = name =&gt; root.querySelector(&quot;#sg-&quot;+name);
+  const yearlyCalls = 1200000;
+  const minuteRate = (3463656*30/10+2200000+900000)*(1+.20+.03)/(44*52/12*60);
+  const overheadKeys = [&quot;telecom&quot;,&quot;software&quot;,&quot;hardware&quot;,&quot;space&quot;];
+  const num = new Intl.NumberFormat(&quot;fa-IR&quot;,{maximumFractionDigits:2});
+  const whole = new Intl.NumberFormat(&quot;fa-IR&quot;,{maximumFractionDigits:0});
+  const toman = value =&gt; whole.format(value)+&quot; تومان&quot;;
+  const billion = value =&gt; num.format(value/1000000000)+&quot; میلیارد تومان&quot;;
+  const input = name =&gt; {
+    const field = find(name);
+    if (Number.isNaN(field.valueAsNumber)) return Number(field.defaultValue);
+    return Math.max(Number(field.min),Math.min(Number(field.max),field.valueAsNumber));
+  };
+  const model = () =&gt; {
+    const intake = input(&quot;intake-minutes&quot;);
+    const routing = input(&quot;routing-minutes&quot;);
+    const share = input(&quot;routing-share&quot;)/100;
+    return {intake,routing,share,referred:yearlyCalls*share};
+  };
+  const timeCost = minutes =&gt; num.format(minutes)+&quot; دقیقه · &quot;+toman(minutes*minuteRate);
   const stages = [
     [&quot;گزارش شهروند&quot;,
-      {actor:&quot;اپراتور ۱۳۷&quot;, label:&quot;پاسخ و ثبت&quot;, amount:&quot;۵ دقیقه · ۷٬۳۵۰ تومان&quot;, detail:&quot;پاسخ، ثبت و دسته‌بندی اولیه مجموعاً ۵ دقیقه برای هر تماس فرض شده است. ۵ × ۱٬۴۷۰ = ۷٬۳۵۰ تومان؛ این هزینهٔ تخمینی کار است، نه تعرفهٔ تماس.&quot;},
+      {actor:&quot;اپراتور ۱۳۷&quot;, label:&quot;پاسخ و ثبت&quot;, metric:&quot;intake&quot;, detail:&quot;پاسخ، ثبت و دسته‌بندی اولیه برای هر تماس؛ هزینهٔ تخمینی کار، نه تعرفهٔ تماس شهروند.&quot;},
       {actor:&quot;شهروند + سامانه&quot;, label:&quot;ثبت مستقیم&quot;, amount:&quot;۰ دقیقه اپراتور تلفنی&quot;, detail:&quot;فرم راهنما و مشوق مشارکت به ثبت مستقیم کمک می‌کنند. فقط وقتی گزارش دیجیتال جای یک تماس را بگیرد، ظرفیت اپراتور آزاد می‌شود. امتیاز، اولویت رسیدگی را تعیین نمی‌کند.&quot;}],
     [&quot;ورودی ثبت‌شده&quot;,
-      {actor:&quot;اپراتور / کارتابل ۱۳۷&quot;, label:&quot;ارسال پرونده&quot;, amount:&quot;۲ دقیقه · ۲٬۹۴۰ تومان&quot;, detail:&quot;برای هر درخواستِ ارجاعی ۲ دقیقه کار فعال تا تحویل به واحد گیرنده فرض شده است. زمان پذیرش و اقدام متولی در این رقم نیست.&quot;},
+      {actor:&quot;اپراتور / کارتابل ۱۳۷&quot;, label:&quot;ارسال پرونده&quot;, metric:&quot;routing&quot;, detail:&quot;کار فعال برای هر ارجاع تا تحویل به واحد گیرنده؛ زمان پذیرش و اقدام متولی در این رقم نیست.&quot;},
       {actor:&quot;AI + قواعد ارجاع&quot;, label:&quot;طبقه‌بندی و ارسال&quot;, amount:&quot;هزینهٔ AI: نامعلوم&quot;, detail:&quot;در طرح پیشنهادی، AI نوع و اولویت گزارش را پیشنهاد می‌دهد و سامانه طبق قواعد مالکیت به متولی ارسال می‌کند. موارد مبهم یا حساس بازبینی انسانی دارند؛ زمان و هزینهٔ این پردازش اندازه‌گیری نشده‌اند.&quot;}],
     [&quot;تحویل به واحد پیگیر&quot;,
       {actor:&quot;متولی&quot;, label:&quot;پذیرش و رسیدگی&quot;, amount:&quot;خارج از مدل هزینه&quot;, detail:&quot;پذیرش مسئول، اقدام و ثبت نتیجه بعد از تحویل قرار دارند و هزینه‌شان در برآورد ۱۴۰۴ محاسبه نشده است.&quot;},
       {actor:&quot;متولی&quot;, label:&quot;پذیرش و رسیدگی&quot;, amount:&quot;خارج از مدل هزینه&quot;, detail:&quot;سامانه گزارش را تحویل می‌دهد؛ پذیرش، رسیدگی میدانی و نتیجه همچنان بر عهدهٔ متولی است و وقتش صفر نشده است.&quot;}]
   ];
   const arrow = &#x27;&lt;svg class=&quot;sg-arrow&quot; aria-hidden=&quot;true&quot; viewBox=&quot;0 0 12 48&quot; preserveAspectRatio=&quot;none&quot;&gt;&lt;path d=&quot;M6 1v44m-4-5 4 5 4-5&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; vector-effect=&quot;non-scaling-stroke&quot;/&gt;&lt;/svg&gt;&#x27;;
-  const num = new Intl.NumberFormat(&quot;fa-IR&quot;,{maximumFractionDigits:2});
+  let selection;
+  function updateNote() {
+    if (!selection) return;
+    const {side,edge} = selection;
+    const cost = edge.metric ? timeCost(model()[edge.metric])+&quot; · &quot; : &quot;&quot;;
+    find(&quot;note&quot;).textContent=(side===&quot;base&quot;?&quot;بدون مداخله&quot;:&quot;با مداخله&quot;)+&quot; · &quot;+edge.actor+&quot;: &quot;+cost+edge.detail;
+  }
   function renderGraph(side, index) {
     const graph = find(side);
     stages.forEach(([node,...variants])=&gt;{
@@ -844,12 +917,13 @@ html&gt;body{padding:0}&lt;/style&gt;
       element.textContent = node;
       const row = document.createElement(&quot;div&quot;);
       row.className = &quot;sg-yield&quot;+(side===&quot;after&quot; &amp;&amp; edge.actor!==&quot;متولی&quot;?&quot; sg-auto&quot;:&quot;&quot;);
-      row.innerHTML = &#x27;&lt;span class=&quot;text-small sg-amount&quot;&gt;&#x27;+edge.amount+&#x27;&lt;/span&gt;&#x27;+arrow+
+      row.innerHTML = &#x27;&lt;span class=&quot;text-small sg-amount&quot;&#x27;+(edge.metric?&#x27; id=&quot;sg-edge-&#x27;+edge.metric+&#x27;&quot;&#x27;:&#x27;&#x27;)+&#x27;&gt;&#x27;+(edge.amount||&quot;&quot;)+&#x27;&lt;/span&gt;&#x27;+arrow+
         &#x27;&lt;button type=&quot;button&quot; class=&quot;btn&quot; aria-pressed=&quot;false&quot;&gt;&#x27;+edge.label+&#x27; · &#x27;+edge.actor+&#x27;&lt;/button&gt;&#x27;;
       const button = row.querySelector(&quot;button&quot;);
       button.onclick=()=&gt;{
         for (const active of root.querySelectorAll(&quot;.sg-yield .btn&quot;)) active.setAttribute(&quot;aria-pressed&quot;,String(active===button));
-        find(&quot;note&quot;).textContent=(side===&quot;base&quot;?&quot;بدون مداخله&quot;:&quot;با مداخله&quot;)+&quot; · &quot;+edge.actor+&quot;: &quot;+edge.detail;
+        selection={side,edge};
+        updateNote();
       };
       graph.append(element,row);
     });
@@ -860,16 +934,48 @@ html&gt;body{padding:0}&lt;/style&gt;
   }
   function updateProjection() {
     const percentage = Number(find(&quot;shift&quot;).value);
-    const transferred = 1200000*percentage/100;
+    const transferred = yearlyCalls*percentage/100;
+    const minutes = transferred*model().intake;
     find(&quot;share&quot;).textContent=num.format(percentage)+&quot;٪&quot;;
     find(&quot;projection&quot;).textContent=num.format(transferred)+&quot; تماس جایگزین‌شده ← &quot;+
-      num.format(transferred*5/60)+&quot; ساعت ظرفیت ناخالص ← &quot;+
-      num.format(transferred*7350/1000000000)+&quot; میلیارد تومان ارزش وقت دریافت و ثبت در سال.&quot;;
+      num.format(minutes/60)+&quot; ساعت ظرفیت ناخالص ← &quot;+
+      billion(minutes*minuteRate)+&quot; ارزش وقت دریافت و ثبت در سال.&quot;;
+  }
+  function updateBaseline() {
+    const {intake,routing,referred} = model();
+    const intakeTotal = yearlyCalls*intake*minuteRate;
+    const routingTotal = referred*routing*minuteRate;
+    find(&quot;edge-intake&quot;).textContent=timeCost(intake);
+    find(&quot;edge-routing&quot;).textContent=timeCost(routing);
+    find(&quot;unit-journey&quot;).textContent=toman((intake+routing)*minuteRate);
+    const directTotal = intakeTotal+routingTotal;
+    const utilization = input(&quot;utilization&quot;)/100;
+    const paidLabor = directTotal/utilization;
+    const overhead = overheadKeys.reduce((sum,key)=&gt;sum+input(key),0)*12*1000000;
+    const total = paidLabor+overhead;
+    const annualTotal = billion(total);
+    find(&quot;graph-total&quot;).textContent=annualTotal;
+    find(&quot;annual&quot;).textContent=&quot;جمع برآورد سالانه: &quot;+annualTotal+&quot;؛ نیروی انسانی &quot;+billion(paidLabor)+&quot; + سربار &quot;+billion(overhead)+&quot;.&quot;;
+    find(&quot;intake-total&quot;).textContent=&quot;کار مستقیم دریافت و ثبت: &quot;+billion(intakeTotal)+&quot; برای &quot;+whole.format(yearlyCalls)+&quot; تماس.&quot;;
+    find(&quot;routing-total&quot;).textContent=&quot;کار مستقیم ارجاع: &quot;+billion(routingTotal)+&quot; برای &quot;+whole.format(referred)+&quot; ارجاعِ برآوردی.&quot;;
+    find(&quot;workload&quot;).textContent=&quot;حجم کار فعال: &quot;+whole.format((yearlyCalls*intake+referred*routing)/60)+&quot; ساعت در سال.&quot;;
+    find(&quot;capacity-total&quot;).textContent=&quot;کار مستقیم دو مرحله: &quot;+billion(directTotal)+&quot;؛ هزینهٔ ظرفیت پرداختی کارکنان پس از لحاظ زمان غیرمستقیم: &quot;+billion(paidLabor)+&quot;.&quot;;
+    find(&quot;overhead-total&quot;).textContent=&quot;سربار سالانه: ارتباطات &quot;+billion(input(&quot;telecom&quot;)*12000000)+&quot;، نرم‌افزار و میزبانی &quot;+billion(input(&quot;software&quot;)*12000000)+&quot;، تجهیزات &quot;+billion(input(&quot;hardware&quot;)*12000000)+&quot; و فضا و اداره &quot;+billion(input(&quot;space&quot;)*12000000)+&quot;.&quot;;
+    find(&quot;avg-total&quot;).textContent=&quot;میانگین با سربار: &quot;+toman(total/yearlyCalls)+&quot; برای هر تماس ورودی؛ شامل تماس‌های بدون ارجاع نیز هست.&quot;;
+    find(&quot;sensitivity&quot;).textContent=&quot;حساسیت با همان حجم و زمان‌ها: &quot;+
+      billion(directTotal/.85+overhead*.5)+&quot; تا &quot;+billion(directTotal/.65+overhead*1.5)+
+      &quot; در سال، با بهره‌برداری ۸۵٪ تا ۶۵٪ و نصف تا یک‌ونیم برابر سربار انتخاب‌شده؛ فاصلهٔ اطمینان نیست.&quot;;
+    updateNote();
+    updateProjection();
   }
   renderGraph(&quot;base&quot;,0);
   renderGraph(&quot;after&quot;,1);
   find(&quot;shift&quot;).addEventListener(&quot;input&quot;,updateProjection);
-  updateProjection();
+  for (const key of [&quot;intake-minutes&quot;,&quot;routing-minutes&quot;,&quot;routing-share&quot;,&quot;utilization&quot;,...overheadKeys]) {
+    find(key).addEventListener(&quot;input&quot;,updateBaseline);
+  }
+  find(&quot;minute-rate&quot;).textContent=&quot;حدود &quot;+toman(minuteRate)+&quot; به‌ازای هر دقیقهٔ کار&quot;;
+  updateBaseline();
   if(window.parent!==window) {
     new ResizeObserver(()=&gt;window.parent.postMessage({type:&quot;shahragah:resize&quot;,size:Math.ceil(root.offsetHeight+8)},&quot;*&quot;)).observe(root);
   }

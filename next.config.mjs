@@ -60,6 +60,14 @@ const nextConfig = {
         source: "/hackaton/",
         destination: "/hackaton/index.html",
       },
+      {
+        source: "/oil-club",
+        destination: "/oil-club/index.html",
+      },
+      {
+        source: "/oil-club/:path*",
+        destination: "/oil-club/index.html",
+      },
     ];
   },
 };
