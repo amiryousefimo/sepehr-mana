@@ -48,7 +48,7 @@ export function setViewSession(response: NextResponse, origin: string, name?: st
     token = `${name}~${expiry}~${mac}`;
   }
   response.cookies.set(cookieName, token, {
-    httpOnly: true, secure: origin.startsWith("https:"), sameSite: "strict", path: "/dashboard_2", maxAge: name ? lifetime : 0
+    httpOnly: true, secure: origin.startsWith("https:"), sameSite: "strict", path: "/", maxAge: name ? lifetime : 0
   });
   return true;
 }

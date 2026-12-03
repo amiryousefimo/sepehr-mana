@@ -70,7 +70,7 @@ export function setRasadAdminSession(response: NextResponse, secure: boolean, ve
     token = "r2." + payload + "." + mac;
   }
   response.cookies.set(adminCookie, token, {
-    httpOnly: true, secure, sameSite: "strict", path: "/dashboard_2", maxAge: version ? lifetime : 0
+    httpOnly: true, secure, sameSite: "strict", path: "/", maxAge: version ? lifetime : 0
   });
   return true;
 }

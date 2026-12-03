@@ -9,6 +9,7 @@ const nextConfig = {
       "/api/admin/didban": didbanFiles,
       "/api/admin/didban/**": didbanFiles,
       "/dashboard_2/report/**": ["./reports/rasad/**/*"],
+      "/dashboard_3/report/**": ["./reports/rasad3/**/*"],
     },
   },
   async headers() {

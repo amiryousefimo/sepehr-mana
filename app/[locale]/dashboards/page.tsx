@@ -25,6 +25,8 @@ export default async function DashboardsPage({params}: {params: {locale: string}
         <a className="button button--primary" href="/dashboard-demo/index.html" target="_blank" rel="noopener noreferrer">{fa?"بازکردن داشبورد در صفحه کامل ↗":"Open full-screen dashboard ↗"}</a>
         {" "}
         <a className="button button--secondary" href="/dashboard_2">{fa?"ورود به داشبورد ۲":"Sign in to Dashboard 2"}</a>
+        {" "}
+        <a className="button button--secondary" href="/dashboard_3">{fa?"ورود به داشبورد ۳":"Sign in to Dashboard 3"}</a>
       </section>
       <iframe title={fa?"رصد؛ داشبورد نمایشی با داده ساختگی":"Rasad synthetic financial dashboard"} src="/dashboard-demo/index.html" loading="lazy" style={{width:"100%",height:"88vh",minHeight:740,border:0,display:"block"}} />
     </main>

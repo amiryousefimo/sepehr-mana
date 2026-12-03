@@ -42,7 +42,7 @@ def smoke(origin, credentials):
     assert failure["status"] == ["invalid"] and failure["ref"] == [headers["X-Rasad-Event"]] and not headers.get("Set-Cookie")
     _, headers = request("/session", 303, credentials, login_headers)
     cookie = headers["Set-Cookie"].lower()
-    assert "httponly" in cookie and "samesite=strict" in cookie and "path=/dashboard_2" in cookie
+    assert "httponly" in cookie and "samesite=strict" in cookie and "path=/" in cookie
     if origin.startswith("https:"):
         assert "secure" in cookie
     assert b'iframe' in request("", 200)[0]
