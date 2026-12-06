@@ -21,7 +21,9 @@ const files = new Map<string, {type: string; text?: boolean}>(Object.entries({
   "rasad4.css": {type: "text/css; charset=utf-8", text: true},
   "rasad4-help.js": {type: "text/javascript; charset=utf-8", text: true},
   "social-security-logo.png": {type: "image/png"},
-  "company-logo.jpeg": {type: "image/jpeg"}
+  "company-logo.jpeg": {type: "image/jpeg"},
+  "erd4.svg": {type: "image/svg+xml"},
+  "erd4.png": {type: "image/png"}
 }));
 
 const policy = "default-src 'self'; frame-ancestors 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src 'self'; base-uri 'none'; object-src 'none'; form-action 'self'";

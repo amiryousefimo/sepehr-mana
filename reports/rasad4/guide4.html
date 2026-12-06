@@ -32,6 +32,16 @@ body{font-family:Vazirmatn,Vazir,Tahoma,sans-serif}
   </div>
 
   <nav class="g4-toc" id="g4Toc" aria-label="فهرست موضوع‌ها"></nav>
+
+  <section class="g4-sec" id="erd">
+    <h2>نقشهٔ داده (ERD)</h2>
+    <p class="q">از ریزدانه‌ترین جدول تا صفحهٔ گزارش: کدام جدول به کدام جدول وصل است.</p>
+    <p>سی جدول انبار داده در چهار گروه چیده شده‌اند: ابعاد (دوره، طرح، منطقه، استان، شهر، شعبه، نوع سابقه، فرد، طرف حساب، منبع، سناریو، قاعده و نوع حمایت)، واقعیت‌های مالی (دفتر کل، حق‌بیمه، مطالبه، بودجه، نقد، پیش‌بینی نقد، جریان شرکت‌ها، عضویت و مزایا)، جمعیت و حمایت کوتاه‌مدت و کیفیت داده، و جدول‌های پشتیبان و حسابرسی.</p>
+    <p>علامت <b>★</b> کلید اصلی است، <b>⇢</b> کلید خارجی و <b>·</b> ستون عادی. هر خط، یک رابطهٔ کلید خارجی واقعی از پایگاه داده است؛ در مجموع ۷۴ رابطه.</p>
+    <img src="/dashboard_4/report/erd4.svg" alt="نمودار رابطهٔ موجودیت‌های انبار دادهٔ SS_GOV_DW_1" style="width:100%;height:auto;border:1px solid #dbe7e9;border-radius:12px;background:#fff">
+    <p style="margin-top:8px"><a href="/dashboard_4/report/erd4.png" target="_blank" rel="noopener">باز کردن تصویر بزرگ ERD ↗</a></p>
+  </section>
+
   <div id="g4Body"></div>
   <p style="text-align:center;color:#4f6971;font-size:11.5px;margin-top:18px">همهٔ ارقام این داشبورد نمونه‌اند و برای نمایش قابلیت‌ها ساخته شده‌اند.</p>
 </div>
@@ -46,7 +56,7 @@ body{font-family:Vazirmatn,Vazir,Tahoma,sans-serif}
 
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]; }); }
 
-  toc.innerHTML = order.map(function (k) {
+  toc.innerHTML = '<a href="#erd">نقشهٔ داده (ERD)</a>' + order.map(function (k) {
     return '<a href="#' + k + '">' + esc(H[k] ? H[k].t : k) + "</a>";
   }).join("");
 

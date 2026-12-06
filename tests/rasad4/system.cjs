@@ -106,6 +106,15 @@ async function waitServer(url, tries = 60) {
     const filtered = await page.evaluate(() => document.querySelectorAll(".g4-sec[id]").length);
     ok(filtered > 0 && filtered < topics, "جست‌وجوی دفترچه کار می‌کند (" + filtered + ")");
 
+    const erd = await page.evaluate(() => {
+      const img = document.querySelector("#erd img");
+      return img ? { src: img.getAttribute("src"), loaded: img.complete && img.naturalWidth > 0 } : null;
+    });
+    ok(!!erd && erd.src.includes("erd4.svg"), "دفترچه بخش ERD دارد");
+    ok(!!erd && erd.loaded, "تصویر ERD در دفترچه بارگذاری شد");
+    const erdDirect = await page.evaluate(async () => (await fetch("/dashboard_4/report/erd4.svg")).status);
+    ok(erdDirect === 200, "فایل ERD از مسیر گزارش سرو می‌شود (" + erdDirect + ")");
+
     await page.setViewport({ width: 390, height: 844 });
     await page.goto(BASE + "/dashboard_4/report/index.html", { waitUntil: "domcontentloaded" });
     await page.waitForFunction(() => { const b = document.getElementById("boot4"); return !b || b.hidden; }, { timeout: 45000 });
