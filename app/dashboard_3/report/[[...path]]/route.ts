@@ -17,7 +17,16 @@ const book = join(base, "rasad");
 // this namespace.
 const files = new Map<string, {root: string; type: string; text?: boolean}>(Object.entries({
   "index.html": {root, type: "text/html; charset=utf-8", text: true},
-  "guide.html": {root: book, type: "text/html; charset=utf-8", text: true},
+  "guide.html": {root, type: "text/html; charset=utf-8", text: true},
+  "gov3.css": {root, type: "text/css; charset=utf-8", text: true},
+  "gov3-core.js": {root, type: "text/javascript; charset=utf-8", text: true},
+  "gov3-charts.js": {root, type: "text/javascript; charset=utf-8", text: true},
+  "gov3-pages.js": {root, type: "text/javascript; charset=utf-8", text: true},
+  "gov3-app.js": {root, type: "text/javascript; charset=utf-8", text: true},
+  "help-gov3.js": {root, type: "text/javascript; charset=utf-8", text: true},
+  "guide3.js": {root, type: "text/javascript; charset=utf-8", text: true},
+  "map3.js": {root, type: "text/javascript; charset=utf-8", text: true},
+  "gov3.json.gz": {root, type: "application/gzip"},
   "app.css": {root: book, type: "text/css; charset=utf-8", text: true},
   "rasad.css": {root: book, type: "text/css; charset=utf-8", text: true},
   "pages.js": {root: book, type: "text/javascript; charset=utf-8", text: true},
@@ -34,7 +43,7 @@ const files = new Map<string, {root: string; type: string; text?: boolean}>(Obje
   "company-logo.jpeg": {root, type: "image/jpeg"},
   "social-security-logo.png": {root, type: "image/png"}
 }));
-const policy = "default-src 'self'; frame-ancestors 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; base-uri 'none'; object-src 'none'; form-action 'self'";
+const policy = "default-src 'self'; frame-ancestors 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'none'; object-src 'none'; form-action 'self'";
 
 export async function GET(request: Request, {params}: {params: {path?: string[]}}) {
   const identity = await rasadIdentity();

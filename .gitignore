@@ -19,3 +19,6 @@ didban/data/
 **/__pycache__/
 *.sqlite3*
 data/visit-log/
+
+tmp/
+reports/rasad3/gov3.json

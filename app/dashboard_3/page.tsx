@@ -29,7 +29,7 @@ export default async function DashboardThreePage() {
             <div>
               <div className={styles.kicker}>داشبوردها / داشبورد ۳ <InlineGuide title="مسیر داشبورد" text="از صفحهٔ داشبوردها می‌توانید داشبورد دیگری انتخاب کنید. این صفحه نمای اجرایی و جمع‌بندی شاخص‌های کلان است." /></div>
               <div className={styles.guideRow}><h1>داشبورد ۳</h1><InlineGuide title="داشبورد ۳" text="پس از ورود، «حکمرانی» را برای دیدن آمار کل و «پروفایل فرد» را برای یک پروندهٔ نمونه انتخاب کنید. علامت سؤال کنار هر گزارش یا شاخص، روش خواندن و محاسبه را توضیح می‌دهد." /></div>
-              <p>۲۵ گزارش تعاملی حکمرانی و پرونده‌های نمونه. تمام ارقام و پرونده‌ها آزمایشی‌اند.</p>
+              <p>۱۴ فصل تعاملی حکمرانی مالی. تمام ارقام و پرونده‌ها آزمایشی‌اند.</p>
             </div>
             <div className={styles.guideRow}><GuideModeButton />{<a href="/dashboard_3/report/guide.html" target="_blank" rel="noopener">دفترچه راهنمای رصد ↗</a>}{identity.admin && <a href="/dashboard_3/access-log">مدیریت حساب‌ها و گزارش ورودها</a>}</div>
             <form className={styles.guideRow} action="/dashboards/session" method="post">
