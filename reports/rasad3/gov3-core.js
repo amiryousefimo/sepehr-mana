@@ -243,12 +243,24 @@
     const d = APP.data;
     const pi0 = d.P[S.from], pi1 = d.P[S.to];
     const acc = { insured: 0, pensioners: 0, dependents: 0, contributors: 0, employers: 0, entrants: 0, exits: 0 };
+    // جمعیت «موجودی» است، نه جریان؛ جمع‌زدن همهٔ ماه‌ها عدد را چند برابر می‌کند.
+    // پس موجودی از آخرین ماه محدوده خوانده می‌شود و فقط ورودی/خروجی (جریان) جمع می‌شود.
+    let last = null;
     for (const r of d.pop) {
       const p = r[0];
       if (p < pi0 || p > pi1) continue;
       if (!APP.provMatch(r[1])) continue;
-      acc.insured += r[2]; acc.pensioners += r[3]; acc.dependents += r[4];
-      acc.contributors += r[5]; acc.employers += r[6]; acc.entrants += r[7]; acc.exits += r[8];
+      if (last === null || p > last) last = p;
+    }
+    for (const r of d.pop) {
+      const p = r[0];
+      if (p < pi0 || p > pi1) continue;
+      if (!APP.provMatch(r[1])) continue;
+      if (p === last) {
+        acc.insured += r[2]; acc.pensioners += r[3]; acc.dependents += r[4];
+        acc.contributors += r[5]; acc.employers += r[6];
+      }
+      acc.entrants += r[7]; acc.exits += r[8];
     }
     return acc;
   };

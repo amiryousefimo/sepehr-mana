@@ -100,7 +100,7 @@
         kpi({ t: "ماندهٔ عملیاتی", v: F.b(k.bal), u: "میلیارد ریال", d: `<span class="trend ${k.bal >= 0 ? "up" : "down"}">${k.bal >= 0 ? "مازاد" : "کسری"}</span>`, help: "kpi-overview", tone: k.bal >= 0 ? "" : "bad" }),
         kpi({ t: "نسبت پوشش با حق‌بیمه", v: F.pct(cov * 100), d: "حق‌بیمه ÷ مصارف", help: "kpi-overview", tone: cov < 0.6 ? "bad" : "gold" }),
         kpi({ t: "نرخ وصول حق‌بیمه", v: F.pct(premRate * 100), d: `شکاف ${F.b(k.premGap)}`, help: "funnel-premium", tone: premRate < 0.8 ? "bad" : "" }),
-        kpi({ t: "جمعیت تحت پوشش", v: F.n(pop.insured + pop.pensioners + pop.dependents), u: "نفر", d: `تبعی ${F.n(pop.dependents)}`, help: "pension-pop" })
+        kpi({ t: "جمعیت تحت پوشش", v: F.n(pop.insured + pop.pensioners + pop.dependents), u: "نفر", d: `تبعی ${F.n(pop.dependents)} · آخرین ماه دوره`, help: "pension-pop" })
       ]) +
       `<div class="grid g-21">
         ${card("روند ماهانهٔ منابع و مصارف", "خط پُر: منابع · خط‌چین: مصارف · ستون: ماندهٔ ماه", CH.line({
