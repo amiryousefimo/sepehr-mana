@@ -41,6 +41,7 @@
 - `reports/rasad4/rasad4-help.js` — دادهٔ راهنمای سه‌سطحی و منطق پنجره.
 - `reports/rasad4/guide4.html` — دفترچهٔ راهنمای مستقل.
 - `reports/rasad4/erd4.svg` و `erd4.png` — ERD انبار داده (۳۰ جدول، ۳۱۱ ستون، ۷۴ رابطه) که داخل دفترچه هم نمایش داده می‌شود.
+- `docs/tgsepma/ERD_POWERBI_DASHBOARD4.md` — ERD مدل Power BI: ابعاد، جدول‌های واقعیت، ۲۶ رابطه با جهت فیلتر، ۱۵ اندازه با فرمول و نگاشت انبار به مدل. از مسیر `/dashboard_4/report/erd-powerbi.md` هم برای کاربر وارد‌شده سرو می‌شود.
 - `app/dashboard_4/page.tsx` و `report-frame.tsx` — صفحهٔ سایت و قاب گزارش.
 - `app/dashboard_4/report/[[...path]]/route.ts` — فهرست سفید فایل‌ها و CSP.
 - `app/dashboard_4/session/route.ts` و `access-log/page.tsx` — نشست و پنل حساب‌ها.
