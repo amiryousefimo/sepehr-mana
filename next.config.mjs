@@ -10,6 +10,7 @@ const nextConfig = {
       "/api/admin/didban/**": didbanFiles,
       "/dashboard_2/report/**": ["./reports/rasad/**/*"],
       "/dashboard_3/report/**": ["./reports/rasad3/**/*", "./reports/rasad/**/*"],
+      "/dashboard_4/report/**": ["./reports/rasad4/**/*"],
       "/dashboard_1": ["./reports/rasad/meta.json.gz"],
     },
   },

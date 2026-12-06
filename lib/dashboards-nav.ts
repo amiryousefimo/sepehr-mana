@@ -1,4 +1,4 @@
-export const dashboardPaths = ["/dashboard_1", "/dashboard_2", "/dashboard_3"] as const;
+export const dashboardPaths = ["/dashboard_1", "/dashboard_2", "/dashboard_3", "/dashboard_4"] as const;
 
 export type DashboardPath = (typeof dashboardPaths)[number];
 
@@ -23,5 +23,6 @@ export function gateHref(next?: string) {
 export const dashboardTitles: Record<DashboardPath, string> = {
   "/dashboard_1": "داشبورد ۱",
   "/dashboard_2": "داشبورد ۲",
-  "/dashboard_3": "داشبورد ۳"
+  "/dashboard_3": "داشبورد ۳",
+  "/dashboard_4": "داشبورد ۴"
 };

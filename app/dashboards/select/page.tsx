@@ -28,6 +28,12 @@ const dashboards = [
     title: "داشبورد ۳",
     lead: "نمای اجرایی",
     body: "جمع‌بندی شاخص‌های کلان و مسیر منابع و مصارف برای مرور سریع مدیریتی."
+  },
+  {
+    href: "/dashboard_4",
+    title: "داشبورد ۴",
+    lead: "نسخهٔ کامل",
+    body: "سیزده صفحهٔ تحلیلی از تراز و نقدینگی تا ریسک، سناریو و کیفیت داده، همراه با سالنامهٔ رسمی و راهنمای سه‌سطحی."
   }
 ];
 
@@ -64,7 +70,7 @@ export default async function DashboardsSelectPage() {
           <div className={styles.grid}>
             {dashboards.map((item, index) => (
               <a key={item.href} className={styles.dash} href={item.href}>
-                <span className={styles.num}>{["۱", "۲", "۳"][index]}</span>
+                <span className={styles.num}>{["۱", "۲", "۳", "۴"][index]}</span>
                 <h2>{item.title}</h2>
                 <p><b className={styles.lead}>{item.lead}</b> — {item.body}</p>
                 <span className={styles.open}>باز کردن داشبورد ←</span>

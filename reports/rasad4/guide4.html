@@ -1,0 +1,91 @@
+﻿<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>دفترچهٔ راهنمای داشبورد ۴ | رصد</title>
+<link rel="stylesheet" href="/dashboard_4/report/rasad4.css">
+<style>
+body{font-family:Vazirmatn,Vazir,Tahoma,sans-serif}
+</style>
+</head>
+<body class="guide4">
+<div class="g4-wrap">
+  <header class="g4-top">
+    <img src="/dashboard_4/report/social-security-logo.png" alt="سازمان تأمین اجتماعی">
+    <span class="sep" aria-hidden="true"></span>
+    <img src="/dashboard_4/report/company-logo.jpeg" alt="تکاپوگران سپهر مانا">
+    <div>
+      <b>دفترچهٔ راهنمای داشبورد ۴</b>
+      <small>هر موضوع سه لایه دارد: به زبان ساده، برای مدیر مالی، برای مهندس نرم‌افزار</small>
+    </div>
+    <div class="g4-actions">
+      <a href="/dashboard_4/report/index.html">بازگشت به گزارش</a>
+      <a href="/dashboards/select">فهرست داشبوردها</a>
+      <button type="button" id="g4Expand">باز کردن همه</button>
+      <button type="button" id="g4Print">چاپ / PDF</button>
+    </div>
+  </header>
+
+  <div class="g4-tools">
+    <input id="g4Search" type="search" placeholder="جست‌وجو در موضوع‌ها… مثلاً نقدینگی، مستمری، کیفیت داده">
+  </div>
+
+  <nav class="g4-toc" id="g4Toc" aria-label="فهرست موضوع‌ها"></nav>
+  <div id="g4Body"></div>
+  <p style="text-align:center;color:#4f6971;font-size:11.5px;margin-top:18px">همهٔ ارقام این داشبورد نمونه‌اند و برای نمایش قابلیت‌ها ساخته شده‌اند.</p>
+</div>
+
+<script src="/dashboard_4/report/rasad4-help.js"></script>
+<script>
+(function () {
+  "use strict";
+  var H = window.RASAD4_HELP || {}, order = window.RASAD4_ORDER || Object.keys(H);
+  var toc = document.getElementById("g4Toc"), body = document.getElementById("g4Body");
+  var openAll = false;
+
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]; }); }
+
+  toc.innerHTML = order.map(function (k) {
+    return '<a href="#' + k + '">' + esc(H[k] ? H[k].t : k) + "</a>";
+  }).join("");
+
+  function section(k) {
+    var h = H[k]; if (!h) return "";
+    return '<section class="g4-sec" id="' + k + '" data-key="' + k + '">' +
+      "<h2>" + esc(h.t) + "</h2>" +
+      '<p class="q">' + esc(h.q || "") + "</p>" +
+      '<h3>به زبان ساده<span class="tier">لایهٔ ۱</span></h3><p>' + esc(h.plain) + "</p>" +
+      (h.example ? '<div class="ex"><b>یک مثال ساده: </b>' + esc(h.example) + "</div>" : "") +
+      '<h3>برای مدیر مالی<span class="tier">لایهٔ ۲</span></h3><p>' + esc(h.finance) + "</p>" +
+      '<h3>برای مهندس نرم‌افزار<span class="tier">لایهٔ ۳</span></h3><p>' + esc(h.eng) + "</p>" +
+      (h.src ? "<p><b>منبع داده: </b><code>" + esc(h.src) + "</code></p>" : "") +
+      (h.steps ? "<h3>مسیر محاسبه</h3><ul>" + h.steps.map(function (s) { return "<li>" + esc(s) + "</li>"; }).join("") + "</ul>" : "") +
+      (h.decision ? "<h3>این بخش چه تصمیمی می‌دهد؟</h3><p>" + esc(h.decision) + "</p>" : "") +
+      "</section>";
+  }
+
+  function draw(filter) {
+    var q = (filter || "").trim();
+    var keys = order.filter(function (k) {
+      if (!q) return true;
+      var h = H[k] || {};
+      var blob = [h.t, h.q, h.plain, h.finance, h.eng, h.decision, (h.steps || []).join(" ")].join(" ");
+      return blob.indexOf(q) !== -1;
+    });
+    body.innerHTML = keys.map(section).join("") || '<p class="g4-sec">موضوعی با این عبارت پیدا نشد.</p>';
+  }
+
+  draw("");
+  document.getElementById("g4Search").addEventListener("input", function (e) { draw(e.target.value); });
+  document.getElementById("g4Expand").addEventListener("click", function () {
+    openAll = !openAll;
+    this.textContent = openAll ? "بستن همه" : "باز کردن همه";
+    draw(document.getElementById("g4Search").value);
+    if (openAll) window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+  document.getElementById("g4Print").addEventListener("click", function () { window.print(); });
+})();
+</script>
+</body>
+</html>
