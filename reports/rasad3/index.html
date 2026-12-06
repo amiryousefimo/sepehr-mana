@@ -53,11 +53,15 @@
 
 <div class="shell">
   <main class="main" id="main">
-    <nav class="chapters" id="chapters" aria-label="فصل‌های داشبورد"></nav>
     <div id="view" aria-live="polite"></div>
   </main>
 
   <aside class="rail" aria-label="فیلترها و تنظیمات">
+    <nav class="card chapters-card" aria-label="فصل‌های داشبورد">
+      <h3>فصل‌های گزارش <button class="qh" data-help="chapters-index" type="button" aria-label="راهنمای فصل‌ها"></button></h3>
+      <div class="chapters" id="chapters"></div>
+    </nav>
+
     <section class="card">
       <h3>فیلترهای گزارش <button class="qh" data-help="filters" type="button" aria-label="راهنمای فیلترها"></button></h3>
       <label for="fFrom">از دوره</label>

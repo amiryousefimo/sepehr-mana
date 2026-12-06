@@ -1,8 +1,5 @@
 import type {Metadata} from "next";
 import {redirect} from "next/navigation";
-import {gunzipSync} from "node:zlib";
-import {readFile} from "node:fs/promises";
-import {join} from "node:path";
 import {SiteHeader} from "@/components/site-header";
 import {content} from "@/lib/content";
 import {readPowerBiEmbed} from "@/lib/powerbi-embed";
@@ -19,20 +16,12 @@ export const metadata: Metadata = {
   robots: {index: false, follow: false}
 };
 
-type Meta = {
-  asOf?: string;
-  dims?: Record<string, unknown[]>;
-};
-
-/** Optional context for the not-yet-configured state; never blocks the page. */
-async function readMeta(): Promise<Meta | null> {
-  try {
-    const raw = await readFile(join(process.cwd(), "reports", "rasad", "meta.json.gz"));
-    return JSON.parse(gunzipSync(raw).toString("utf8")) as Meta;
-  } catch {
-    return null;
-  }
-}
+/**
+ * نسخهٔ وب معادل گزارش Power BI. تا وقتی آدرس Secure Embed روی سرور تنظیم
+ * نشده باشد، همین گزارش از بستهٔ دادهٔ محلی و بدون حساب مایکروسافت نمایش
+ * داده می‌شود؛ پس صفحه هرگز به حالت «وصل نشده» نمی‌افتد.
+ */
+const localReport = "/dashboard_3/report/index.html";
 
 export default async function DashboardOnePage() {
   const identity = await rasadIdentity();
@@ -40,14 +29,6 @@ export default async function DashboardOnePage() {
 
   const embedUrl = readPowerBiEmbed(process.env.POWERBI_EMBED_URL);
   const reportTitle = process.env.POWERBI_REPORT_TITLE?.trim().slice(0, 100) || "داشبورد ۱";
-  const meta = embedUrl ? null : await readMeta();
-  const count = (name: string) => (Array.isArray(meta?.dims?.[name]) ? meta!.dims![name].length : null);
-  const facts = meta ? [
-    {label: "دوره‌های داده", value: count("Period")},
-    {label: "شعبه‌ها", value: count("BranchDirectory")},
-    {label: "مناطق", value: count("Region")},
-    {label: "نوع سابقه", value: count("HistoryType")}
-  ].filter(fact => fact.value !== null) : [];
 
   return (
     <>
@@ -59,7 +40,7 @@ export default async function DashboardOnePage() {
             <div>
               <p className={styles.kicker}>داشبوردها / داشبورد ۱</p>
               <h1>{reportTitle}</h1>
-              <p>گزارش مدیریتی این داشبورد در قاب مستقل نمایش داده می‌شود.</p>
+              <p>گزارش مدیریتی حکمرانی مالی در قاب مستقل نمایش داده می‌شود.</p>
             </div>
             <div className={styles.row}>
               <a className="button button--secondary" href="/dashboards/select">انتخاب داشبورد</a>
@@ -74,28 +55,16 @@ export default async function DashboardOnePage() {
             </div>
           </header>
 
-          {embedUrl ? <ReportFrame src={embedUrl} title={reportTitle} /> : (
-            <section className={styles.empty} aria-labelledby="report-unavailable">
-              <h2 id="report-unavailable">گزارش این داشبورد هنوز وصل نشده است</h2>
-              <p>
-                برای نمایش، آدرس Secure Embed گزارش Power BI در تنظیمات سرور در متغیر
-                <bdi> POWERBI_EMBED_URL </bdi>
-                قرار می‌گیرد. تا آن زمان، دادهٔ تحلیلی و دو داشبورد دیگر در دسترس‌اند.
+          {embedUrl ? (
+            <ReportFrame src={embedUrl} title={reportTitle} kind="powerbi" />
+          ) : (
+            <>
+              <p className={styles.note}>
+                نسخهٔ وب همان گزارش؛ همهٔ فصل‌ها، فیلترها و راهنماها داخل همین قاب کار می‌کنند و برای دیدنشان به حساب
+                مایکروسافت نیازی نیست. اگر آدرس Secure Embed روی سرور تنظیم شود، همین صفحه گزارش Power BI را نشان می‌دهد.
               </p>
-              {facts.length > 0 && (
-                <ul className={styles.facts}>
-                  {facts.map(fact => (
-                    <li key={fact.label}>
-                      <span>{fact.value!.toLocaleString("fa-IR")}</span>
-                      {fact.label}
-                    </li>
-                  ))}
-                </ul>
-              )}
-              <div className={styles.row}>
-                <a className="button button--secondary" href="/dashboards/select">بازگشت به فهرست داشبوردها</a>
-              </div>
-            </section>
+              <ReportFrame src={localReport} title={reportTitle} kind="local" />
+            </>
           )}
         </div>
       </main>

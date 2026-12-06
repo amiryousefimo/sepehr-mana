@@ -39,7 +39,7 @@
 | سند | فایل |
 | --- | --- |
 | دیکشنری دادهٔ انبار | `docs/tgsepma/DASHBOARD3_DATA_DICTIONARY.md/.docx/.pdf` |
-| RFP ترکیبی با پشتهٔ اوراکل | `docs/tgsepma/RFP_RASAD_COMBINED.md/.docx/.pdf` |
+| RFP سامانهٔ واحد روی پشتهٔ اوراکل (استقرار درون‌سازمانی، نه روی سایت) | `docs/tgsepma/RFP_RASAD_ORACLE.md/.docx/.pdf` |
 | دفترچهٔ استفاده (۳۶ موضوع، سه‌سطحی) | `docs/tgsepma/RASAD3_USAGE_GUIDE.md/.docx/.pdf` |
 | ERD | `reports/rasad3/erd.svg` و بخش ERD در دیکشنری داده |
 

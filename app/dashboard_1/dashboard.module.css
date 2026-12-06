@@ -88,6 +88,18 @@
   line-height: 1.7;
 }
 
+.note {
+  margin-block: 0 1rem;
+  padding: .85rem 1rem;
+  border: 1px solid #bfe3e0;
+  border-inline-start: 4px solid #0b7d78;
+  border-radius: 14px;
+  background: #f2fbfa;
+  color: var(--ink-700);
+  line-height: 1.85;
+  font-size: .95rem;
+}
+
 .row {
   display: flex;
   flex-wrap: wrap;

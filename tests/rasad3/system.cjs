@@ -41,6 +41,7 @@ async function waitServer(url, tries = 60) {
     const errs = [];
     page.on("pageerror", (e) => errs.push(String(e)));
     page.on("console", (m) => { if (m.type() === "error") errs.push(m.text()); });
+    page.on("response", (r) => { if (r.status() >= 400 && !/favicon/.test(r.url())) errs.push(r.status() + " " + r.url()); });
     await page.setViewport({ width: 1440, height: 900 });
 
     await page.goto(BASE + "/dashboards", { waitUntil: "domcontentloaded" });
@@ -93,6 +94,28 @@ async function waitServer(url, tries = 60) {
     ok(guideCards === 36, "دفترچهٔ راهنما از مسیر سایت هم کامل باز شد (" + guideCards + ")");
     const erdOnSite = await page.evaluate(() => !!document.querySelector("#erd svg"));
     ok(erdOnSite, "نمودار ERD در دفترچهٔ روی سایت دیده می‌شود");
+
+    await page.goto(BASE + "/dashboard_3/report", { waitUntil: "domcontentloaded" });
+    await page.waitForFunction(() => { const b = document.getElementById("boot"); return !b || b.hidden; }, { timeout: 45000 });
+    const nav = await page.evaluate(() => {
+      const n = document.getElementById("chapters");
+      if (!n) return null;
+      const cs = getComputedStyle(n);
+      return { dir: cs.flexDirection, inRail: !!n.closest(".rail"), count: n.querySelectorAll("button.ch").length };
+    });
+    ok(!!nav && nav.dir === "column", "فهرست فصل‌ها عمودی چیده شده است (" + (nav && nav.dir) + ")");
+    ok(!!nav && nav.inRail, "فهرست فصل‌ها در ستون کنار گزارش قرار دارد");
+    ok(!!nav && nav.count === 14, "همهٔ ۱۴ فصل در فهرست عمودی هست (" + (nav && nav.count) + ")");
+
+    await page.goto(BASE + "/dashboard_1", { waitUntil: "domcontentloaded" });
+    await page.waitForSelector("iframe", { timeout: 20000 }).catch(() => null);
+    await sleep(600);
+    const d1 = await page.evaluate(() => ({
+      text: document.body.innerText,
+      frame: (document.querySelector("iframe") || {}).src || ""
+    }));
+    ok(!d1.text.includes("هنوز وصل نشده"), "داشبورد ۱ دیگر پیام «وصل نشده» نشان نمی‌دهد");
+    ok(d1.frame.includes("/dashboard_3/report/index.html"), "داشبورد ۱ گزارش محلی را در قاب نشان می‌دهد");
 
     await page.setViewport({ width: 390, height: 844 });
     await page.goto(BASE + "/dashboard_3/report", { waitUntil: "domcontentloaded" });
