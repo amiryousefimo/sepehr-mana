@@ -27,8 +27,8 @@ export default async function DashboardFourPage() {
         <div className={styles.container}>
           <header className={styles.intro}>
             <div>
-              <div className={styles.kicker}>داشبوردها / داشبورد ۴ <InlineGuide title="مسیر داشبورد" text="از صفحهٔ داشبوردها می‌توانید داشبورد دیگری انتخاب کنید. این صفحه نسخهٔ کامل حکمرانی مالی با سیزده صفحهٔ تحلیلی و سالنامهٔ رسمی است." /></div>
-              <div className={styles.guideRow}><h1>داشبورد ۴</h1><InlineGuide title="داشبورد ۴" text="سیزده صفحهٔ تحلیلی از نمای کلان تا کیفیت داده. با فهرست بالای گزارش بین صفحه‌ها جابه‌جا شوید و با دکمهٔ «نیاز به راهنمایی دارم» توضیح سه‌سطحی هر صفحه را ببینید." /></div>
+              <div className={styles.kicker}>داشبوردها / داشبورد ۴ <InlineGuide title="مسیر داشبورد" text="از صفحهٔ داشبوردها می‌توانید داشبورد دیگری انتخاب کنید. این صفحه نسخهٔ کامل حکمرانی مالی با چهارده صفحهٔ تحلیلی و سالنامهٔ رسمی است." /></div>
+              <div className={styles.guideRow}><h1>داشبورد ۴</h1><InlineGuide title="داشبورد ۴" text="چهارده صفحهٔ تحلیلی از نمای کلان تا تعاریف و کیفیت داده. با فهرست کنار گزارش بین صفحه‌ها جابه‌جا شوید و با دکمهٔ «نیاز به راهنمایی دارم» یا «راهنمای این صفحه» توضیح سه‌سطحی هر صفحه را ببینید." /></div>
               <p>حکمرانی مالی، سالنامهٔ رسمی و ریسک طرح‌ها. تمام ارقام آزمایشی‌اند.</p>
             </div>
             <div className={styles.guideRow}><GuideModeButton />{<a href="/dashboard_4/report/guide4.html" target="_blank" rel="noopener">دفترچه راهنمای داشبورد ۴ ↗</a>}{identity.admin && <a href="/dashboard_4/access-log">مدیریت حساب‌ها و گزارش ورودها</a>}</div>

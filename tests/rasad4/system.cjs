@@ -63,12 +63,12 @@ async function waitServer(url, tries = 60) {
     await frame.waitForFunction(() => { const b = document.getElementById("boot4"); return !b || b.hidden; }, { timeout: 45000 });
     ok(true, "صفحهٔ بارگذاری با لوگوها بسته شد");
 
-    const nav = await frame.evaluate(() => document.querySelectorAll("#navlinks a").length);
-    ok(nav === 13, "سیزده صفحهٔ تحلیلی در فهرست هست (" + nav + ")");
-    const kpis = await frame.evaluate(() => document.querySelectorAll(".exec-card").length);
+    const nav = await frame.evaluate(() => document.querySelectorAll("#nav a").length);
+    ok(nav === 14, "چهارده صفحهٔ تحلیلی در فهرست هست (" + nav + ")");
+    const kpis = await frame.evaluate(() => document.querySelectorAll(".kpi").length);
     ok(kpis >= 3, "کارت‌های شاخص مدیریت ساخته شدند (" + kpis + ")");
-    const hero = await frame.evaluate(() => (document.querySelector("#view .hero h1") || {}).textContent || "");
-    ok(hero.includes("نمای کلان"), "صفحهٔ نخست نمای کلان است (" + hero.trim() + ")");
+    const hero = await frame.evaluate(() => (document.querySelector("#main .ph h2") || {}).textContent || "");
+    ok(hero.includes("خلاصه"), "صفحهٔ نخست خلاصهٔ اجرایی است (" + hero.trim() + ")");
 
     const hidden = await frame.evaluate(() => { const b = document.querySelector(".qh4"); return b ? getComputedStyle(b).visibility : "none"; });
     ok(hidden === "hidden", "علامت راهنما در حالت خاموش دیده نمی‌شود");
@@ -92,9 +92,9 @@ async function waitServer(url, tries = 60) {
     ok(/منبع داده|مسیر محاسبه/.test(engText), "لایهٔ مهندسی منبع داده و مسیر محاسبه را نشان می‌دهد");
     await frame.evaluate(() => document.querySelector("#help4Modal .h4-x").click());
 
-    await frame.evaluate(() => { location.hash = "#G-05"; });
+    await frame.evaluate(() => { location.hash = "#G-02"; });
     await sleep(600);
-    const page5 = await frame.evaluate(() => (document.querySelector("#view .hero h1") || {}).textContent || "");
+    const page5 = await frame.evaluate(() => (document.querySelector("#main .ph h2") || {}).textContent || "");
     ok(page5.includes("حق‌بیمه"), "جابه‌جایی به صفحهٔ حق‌بیمه کار می‌کند (" + page5.trim() + ")");
 
     await page.goto(BASE + "/dashboard_4/report/guide4.html", { waitUntil: "domcontentloaded" });
